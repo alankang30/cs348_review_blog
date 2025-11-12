@@ -1,0 +1,12 @@
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+.container { max-width: 900px; margin: 0 auto; padding: 1rem; }
+header h1 a { text-decoration: none; color: inherit; }
+.filters form { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: .75rem; }
+.filters label { display: flex; gap: .25rem; align-items: center; }
+.list ul { list-style: none; padding: 0; }
+.list li { border-bottom: 1px solid #ddd; padding: .5rem 0; }
+.meta { color: #666; font-size: .9rem; }
+.row-actions { font-size: .9rem; }
+.btn { padding: .35rem .6rem; border: 1px solid #888; text-decoration: none; color: #333; border-radius: 4px; }
+.btn.primary { background: #2b7; color: #fff; border-color: #2b7; }
+button { padding: .4rem .6rem; }

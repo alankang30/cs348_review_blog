@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+  <section class="filters">
+    <form method="get">
+      <label>Stars:
+        <select name="stars">
+          <option value="">All</option>
+          {% for i in '12345' %}
+            <option value="{{ forloop.counter }}" {% if request.GET.stars == forloop.counter|stringformat:'s' %}selected{% endif %}>{{ forloop.counter }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Genre: <input type="text" name="genre" value="{{ request.GET.genre }}"></label>
+      <label>Year: <input type="text" name="year" value="{{ request.GET.year }}"></label>
+      <label>Artist: <input type="text" name="artist" value="{{ request.GET.artist }}"></label>
+      <label>Author: <input type="text" name="author" value="{{ request.GET.author }}"></label>
+      <button type="submit">Filter</button>
+      <a class="btn" href="/">Clear</a>
+    </form>
+  </section>
+
+  <section class="actions">
+    <a class="btn primary" href="{% url 'reviews:create' %}">New Review</a>
+  </section>
+
+  <section class="list">
+    {% if reviews %}
+      <ul>
+      {% for r in reviews %}
+        <li>
+          <h3>{{ r.album_title }} — {{ r.artist }} <small>({{ r.year }})</small></h3>
+          <p class="meta">{{ r.stars }}★ — by {{ r.author }} — {{ r.genre }}</p>
+          <p>{{ r.text|linebreaks }}</p>
+          <p class="row-actions">
+            <a href="{% url 'reviews:edit' r.pk %}">Edit</a> |
+            <a href="{% url 'reviews:delete' r.pk %}">Delete</a>
+          </p>
+        </li>
+      {% endfor %}
+      </ul>
+    {% else %}
+      <p>No reviews yet.</p>
+    {% endif %}
+  </section>
+
+{% endblock %}
