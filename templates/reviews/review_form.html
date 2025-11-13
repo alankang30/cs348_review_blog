@@ -1,8 +1,14 @@
 {% extends 'base.html' %}
 {% block content %}
   <h2>{% if form.instance.pk %}Edit{% else %}New{% endif %} Review</h2>
-  <form method="post">
+  <form method="post" enctype="multipart/form-data">
     {% csrf_token %}
+    {# show existing photo when editing #}
+    {% if form.instance.pk and form.instance.photo %}
+      <p>
+        <img src="{{ form.instance.photo.url }}" alt="photo" style="max-width:200px; display:block; margin-bottom:.5rem;">
+      </p>
+    {% endif %}
     {{ form.as_p }}
     <button type="submit">Save</button>
     <a href="{% url 'reviews:list' %}">Cancel</a>

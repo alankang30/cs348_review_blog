@@ -12,10 +12,18 @@
           {% endfor %}
         </select>
       </label>
-      <label>Genre: <input type="text" name="genre" value="{{ request.GET.genre }}"></label>
-      <label>Year: <input type="text" name="year" value="{{ request.GET.year }}"></label>
+  <label>Genre: <input type="text" name="genre" value="{{ request.GET.genre }}"></label>
+  <label>Start year: <input type="text" name="start_year" value="{{ request.GET.start_year }}" placeholder="e.g. 1990"></label>
+  <label>End year: <input type="text" name="end_year" value="{{ request.GET.end_year }}" placeholder="e.g. 2000"></label>
       <label>Artist: <input type="text" name="artist" value="{{ request.GET.artist }}"></label>
-      <label>Author: <input type="text" name="author" value="{{ request.GET.author }}"></label>
+      <label>Author:
+        <select name="author">
+          <option value="">All</option>
+          {% for a in author_choices %}
+            <option value="{{ a }}" {% if request.GET.author == a %}selected{% endif %}>{{ a }}</option>
+          {% endfor %}
+        </select>
+      </label>
       <button type="submit">Filter</button>
       <a class="btn" href="/">Clear</a>
     </form>
@@ -25,6 +33,13 @@
     <a class="btn primary" href="{% url 'reviews:create' %}">New Review</a>
   </section>
 
+  <section class="stats">
+    <p>
+      Average rating: {% if average_rating %}{{ average_rating|floatformat:1 }}{% else %}—{% endif %}
+  ({{ review_count|default:0 }} review{% if review_count != 1 %}s{% endif %})
+    </p>
+  </section>
+
   <section class="list">
     {% if reviews %}
       <ul>
@@ -32,6 +47,9 @@
         <li>
           <h3>{{ r.album_title }} — {{ r.artist }} <small>({{ r.year }})</small></h3>
           <p class="meta">{{ r.stars }}★ — by {{ r.author }} — {{ r.genre }}</p>
+          {% if r.photo %}
+            <p><img src="{{ r.photo.url }}" alt="{{ r.album_title }} photo" style="max-width:180px; display:block; margin:6px 0;"></p>
+          {% endif %}
           <p>{{ r.text|linebreaks }}</p>
           <p class="row-actions">
             <a href="{% url 'reviews:edit' r.pk %}">Edit</a> |
